@@ -1,0 +1,628 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Sinh nhật của Trâm</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Mali:wght@400;500;600&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: một trang cuộn dọc, mềm và tròn. Bánh kem thổi nến → bảng đếm ngày → thư mở được → bó hoa cuối trang. */
+:root{
+  --font-display:"Baloo 2","Nunito",system-ui,sans-serif;
+  --font-hand:"Mali","Baloo 2",system-ui,sans-serif;
+  --font-body:"Quicksand","Nunito",system-ui,sans-serif;
+  --bg:#fff1f7; --bg2:#e9f5ff; --ink:#4a2f58; --ink-soft:#7a6187;
+  --card:#ffffff; --line:#ffc2da; --paper:#fffdfa;
+  --pink:#ff6f9f; --pink-2:#ff8bb2; --pink-deep:#dc3f79; --pink-soft:#ffd6e6;
+  --mint:#5fd3b5; --mint-2:#82e0c8; --butter:#ffd25e; --lav:#b9a5ff; --sky:#8fd0ff;
+  --flame:#ff9f3a; --on-pink:#3a1f47; --petal:#ffc2da;
+  --env-back:#f7a8c6; --env-front:#ff93b9; --env-flap:#ff7aa8;
+  --cake1:#ffc6dc; --cake2:#fff4f8; --cake3:#d8ccff;
+  --split:70.7%;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#261a33; --bg2:#1a2038; --ink:#fdeaf3; --ink-soft:#cdb8da;
+    --card:#352743; --line:#5f4170; --paper:#3b2c4b;
+    --pink:#ff8db6; --pink-2:#f97aa6; --pink-deep:#c9457a; --pink-soft:#58334f;
+    --mint:#6fe0c3; --mint-2:#58cfb2; --butter:#ffdb7a; --lav:#c6b6ff; --sky:#8ccbf5;
+    --petal:#6b3f66;
+    --env-back:#8f4a6f; --env-front:#b85c88; --env-flap:#d7709c;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#261a33; --bg2:#1a2038; --ink:#fdeaf3; --ink-soft:#cdb8da;
+  --card:#352743; --line:#5f4170; --paper:#3b2c4b;
+  --pink:#ff8db6; --pink-2:#f97aa6; --pink-deep:#c9457a; --pink-soft:#58334f;
+  --mint:#6fe0c3; --mint-2:#58cfb2; --butter:#ffdb7a; --lav:#c6b6ff; --sky:#8ccbf5;
+  --petal:#6b3f66;
+  --env-back:#8f4a6f; --env-front:#b85c88; --env-flap:#d7709c;
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background-color:var(--bg);
+  background-image:linear-gradient(180deg,var(--bg) 0,var(--bg2) 100%);
+  color:var(--ink);
+  font-family:var(--font-body);
+  font-size:1rem;
+  line-height:1.6;
+  overflow-x:clip;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+}
+main{position:relative;z-index:1;max-width:720px;margin-inline:auto}
+h1,h2,p{margin:0}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--lav);outline-offset:3px;border-radius:8px}
+
+/* cánh hoa rơi nền */
+.petals{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.petal{position:absolute;top:-30px;left:var(--x);width:var(--s);height:var(--s);background:var(--petal);
+  border-radius:150% 0 150% 0;opacity:.85;animation:fall var(--d) linear var(--dl) infinite}
+.petal:nth-child(3n){background:var(--butter);opacity:.55}
+.petal:nth-child(4n){background:var(--lav);opacity:.5}
+@keyframes fall{0%{transform:translate3d(0,-5vh,0) rotate(0)}100%{transform:translate3d(var(--dx),108vh,0) rotate(540deg)}}
+
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;text-align:center;padding-block:34px 28px}
+.eyebrow{display:inline-block;font-family:var(--font-hand);font-weight:600;font-size:.95rem;color:var(--ink);
+  background:var(--card);border:2px dashed var(--pink);border-radius:999px;padding:3px 16px;letter-spacing:.04em}
+.hero h1{font-family:var(--font-display);font-weight:800;line-height:1.05;margin-top:14px;font-size:clamp(1.7rem,7vw,2.6rem);text-wrap:balance}
+.hero h1 .name{display:block;font-size:clamp(4rem,22vw,7rem);color:var(--pink);line-height:1;
+  text-shadow:3px 4px 0 var(--pink-soft);margin-top:2px}
+.scribble{display:block;width:min(240px,60%);height:14px;margin:0 auto}
+.hero .lead{font-family:var(--font-hand);margin-top:14px;color:var(--ink-soft);font-size:1.02rem;text-wrap:balance}
+.cake{display:block;width:min(100%,340px);height:auto;margin:14px auto 0;overflow:visible;animation:bob 4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-5px)}}
+.cake-msg{min-height:3.2em;margin-top:10px;font-family:var(--font-hand);font-weight:500;color:var(--ink);text-wrap:balance}
+.btn{display:inline-block;border:0;cursor:pointer;background:var(--pink);color:var(--on-pink);
+  font-family:var(--font-display);font-weight:700;font-size:1.15rem;padding:.55em 1.6em;border-radius:999px;
+  box-shadow:0 5px 0 var(--pink-deep);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 7px 0 var(--pink-deep)}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--pink-deep)}
+.cue{margin-top:26px;font-family:var(--font-hand);font-size:.9rem;color:var(--ink-soft)}
+.cue svg{display:block;margin:4px auto 0;width:22px;height:22px;color:var(--pink);animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateY(6px)}}
+
+.doodle{position:absolute;pointer-events:none;animation:floaty 5s ease-in-out infinite}
+.d1{left:0;top:56px;width:clamp(34px,10vw,56px);color:var(--lav)}
+.d2{right:4px;top:34px;width:clamp(18px,5vw,28px);color:var(--butter);animation-delay:-1.5s}
+.d3{right:0;top:230px;width:clamp(28px,8vw,46px);color:var(--sky);transform:rotate(-12deg);animation-delay:-3s}
+.d4{left:2px;top:340px;width:clamp(22px,6vw,34px);color:var(--pink);animation-delay:-2s}
+.d5{right:8px;top:470px;width:clamp(22px,6vw,32px);color:var(--mint);animation-delay:-4s}
+@keyframes floaty{50%{translate:0 -9px}}
+
+/* ---------- Sections ---------- */
+.sec{padding-block:40px}
+.sec-head{text-align:center;margin-bottom:22px}
+.sec-title{font-family:var(--font-display);font-weight:800;font-size:clamp(1.6rem,6.4vw,2.2rem);line-height:1.15;text-wrap:balance}
+.sec-sub{margin-top:4px;color:var(--ink-soft);font-family:var(--font-hand);font-size:.95rem}
+
+/* ---------- Đếm ngày ---------- */
+.counter{background:var(--card);border:2px solid var(--line);border-radius:30px;padding:26px 18px 22px;
+  box-shadow:0 8px 0 var(--pink-soft);text-align:center}
+.dates{font-family:var(--font-hand);font-weight:500;color:var(--ink-soft);font-size:.95rem}
+.big{display:flex;align-items:baseline;justify-content:center;gap:10px;margin-top:6px;flex-wrap:wrap}
+.big .num{font-family:var(--font-display);font-weight:800;font-size:clamp(3.6rem,19vw,6.4rem);line-height:1;color:var(--pink);
+  text-shadow:3px 4px 0 var(--pink-soft);font-variant-numeric:tabular-nums}
+.big .unit{font-family:var(--font-display);font-weight:700;font-size:clamp(1.4rem,6vw,2rem);color:var(--ink)}
+.pills{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px}
+.pill{background:var(--pink-soft);color:var(--ink);border-radius:999px;padding:3px 14px;font-weight:700;font-size:.9rem;font-variant-numeric:tabular-nums}
+.bar-wrap{position:relative;margin-top:30px;padding-top:24px}
+.marker{position:absolute;top:0;left:var(--split);width:22px;height:22px;transform:translateX(-50%);color:var(--pink-deep)}
+.bar{height:28px;border-radius:999px;background:var(--pink-soft);border:2px solid var(--line);overflow:hidden;position:relative}
+.bar-fill{position:absolute;inset:0;display:flex;clip-path:inset(0 0 0 0);transition:clip-path 1.8s cubic-bezier(.3,.7,.2,1)}
+.bar-fill.pre{clip-path:inset(0 100% 0 0)}
+.seg-a{flex:0 0 var(--split);background:repeating-linear-gradient(135deg,var(--pink) 0 10px,var(--pink-2) 10px 20px)}
+.seg-b{flex:1;background:repeating-linear-gradient(135deg,var(--mint) 0 10px,var(--mint-2) 10px 20px)}
+.bar-ends{display:flex;justify-content:space-between;gap:8px;margin-top:8px;font-family:var(--font-hand);font-size:.85rem;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin-top:12px;font-weight:600;font-size:.92rem}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{width:14px;height:14px;border-radius:50%;display:inline-block}
+.legend .la{background:var(--pink)}
+.legend .lb{background:var(--mint)}
+
+/* ---------- Thư ---------- */
+.mail{display:flex;flex-direction:column;align-items:center;padding-top:50px}
+.envelope{position:relative;display:block;width:min(100%,300px);aspect-ratio:3/2;border:0;background:none;padding:0;cursor:pointer;
+  perspective:900px;transition:transform .25s}
+.envelope:hover{transform:translateY(-3px) rotate(-1deg)}
+.envelope>span{position:absolute;display:block}
+.env-back{inset:0;background:var(--env-back);border-radius:14px;z-index:1}
+.env-paper{left:8%;right:8%;top:8%;bottom:18%;background:var(--paper);border-radius:8px;z-index:2;
+  box-shadow:0 2px 6px rgba(80,30,80,.15);transition:transform .7s ease .25s;
+  display:flex;align-items:flex-start;justify-content:center;padding-top:12px;
+  font-family:var(--font-hand);font-weight:600;color:var(--pink-deep);font-size:.95rem}
+.env-front{inset:0;background:var(--env-front);border-radius:14px;z-index:3;clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%)}
+.env-flap{left:0;right:0;top:0;height:56%;background:var(--env-flap);z-index:4;transform-origin:top center;
+  clip-path:polygon(0 0,100% 0,50% 100%);border-radius:14px 14px 0 0;transition:transform .65s ease,z-index 0s .3s}
+.env-seal{left:50%;top:55%;width:36px;height:36px;transform:translate(-50%,-50%);z-index:5;color:var(--butter);
+  filter:drop-shadow(0 2px 0 rgba(0,0,0,.12));transition:opacity .3s,transform .3s}
+.envelope.open .env-flap{transform:rotateX(180deg);z-index:1}
+.envelope.open .env-paper{transform:translateY(-42%)}
+.envelope.open .env-seal{opacity:0;transform:translate(-50%,-50%) scale(.4)}
+.env-hint{margin-top:16px;font-family:var(--font-hand);font-weight:500;color:var(--ink-soft);font-size:.95rem;text-align:center}
+
+.letter-wrap{display:grid;grid-template-rows:1fr;width:100%}
+.js .letter-wrap{grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .9s ease,visibility 0s .9s}
+.js .letter-wrap.open{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .9s ease,visibility 0s}
+.letter-clip{overflow:hidden;min-height:0;padding-top:30px}
+.letter{position:relative;background:var(--paper);border:2px solid var(--line);border-radius:22px;padding:34px 20px 22px;
+  box-shadow:0 8px 0 var(--pink-soft);margin-bottom:8px}
+.letter::before{content:"";position:absolute;top:-14px;left:50%;width:110px;height:28px;transform:translateX(-50%) rotate(-3deg);
+  background:var(--butter);opacity:.8;border-radius:4px}
+.letter-body{font-family:var(--font-hand);font-size:clamp(.98rem,3.7vw,1.12rem);line-height:2em;color:var(--ink);
+  background-image:linear-gradient(transparent calc(2em - 1px),var(--line) calc(2em - 1px));background-size:100% 2em;text-wrap:pretty}
+.letter-body p{margin:0 0 2em}
+.letter-body .to{font-weight:600;color:var(--pink-deep)}
+.sign{text-align:right;font-family:var(--font-display);font-weight:700;font-size:1.3rem;color:var(--pink);margin-top:4px;display:flex;justify-content:flex-end;align-items:center;gap:8px}
+.sign svg{width:20px;height:20px}
+
+/* ---------- Cuối trang ---------- */
+.finale{text-align:center;padding-block:36px 64px}
+.bouquet{display:block;width:min(78%,280px);height:auto;margin:0 auto}
+.wish{font-family:var(--font-display);font-weight:800;font-size:clamp(1.8rem,8vw,2.8rem);line-height:1.15;color:var(--pink);
+  margin-top:10px;text-shadow:2px 3px 0 var(--pink-soft);text-wrap:balance}
+.from{font-family:var(--font-hand);font-weight:500;font-size:clamp(1rem,4vw,1.2rem);margin-top:12px;color:var(--ink);text-wrap:balance}
+.alien{display:block;width:92px;height:auto;margin:16px auto 0}
+.wave{transform-box:fill-box;transform-origin:0% 100%;animation:wave 1.4s ease-in-out infinite}
+@keyframes wave{50%{transform:rotate(-18deg)}}
+
+/* ---------- Bánh kem ---------- */
+.candle{cursor:pointer;outline:none}
+.candle .ring{fill:none;stroke:var(--lav);stroke-width:3;stroke-dasharray:5 4;opacity:0}
+.candle:focus-visible .ring{opacity:1}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:flick .9s ease-in-out infinite alternate;transition:transform .35s,opacity .35s}
+.candle:nth-of-type(2) .flame{animation-delay:-.3s}
+.candle:nth-of-type(3) .flame{animation-delay:-.6s}
+@keyframes flick{from{transform:scale(1,1) rotate(-3deg)}to{transform:scale(.92,1.08) rotate(3deg)}}
+.candle.out .flame{animation:none;transform:scale(.1);opacity:0}
+.smoke{opacity:0;fill:none;stroke:var(--ink-soft);stroke-width:2.5;stroke-linecap:round}
+.candle.out .smoke{animation:smoke 1.8s ease-out forwards}
+@keyframes smoke{0%{opacity:0;transform:translateY(0)}20%{opacity:.7}100%{opacity:0;transform:translateY(-18px)}}
+.sparkle{animation:twinkle 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes twinkle{50%{transform:scale(.55);opacity:.5}}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}
+}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="daisy" viewBox="0 0 100 100">
+      <g fill="currentColor">
+        <ellipse cx="50" cy="21" rx="11" ry="20"/>
+        <ellipse cx="50" cy="21" rx="11" ry="20" transform="rotate(45 50 50)"/>
+        <ellipse cx="50" cy="21" rx="11" ry="20" transform="rotate(90 50 50)"/>
+        <ellipse cx="50" cy="21" rx="11" ry="20" transform="rotate(135 50 50)"/>
+        <ellipse cx="50" cy="21" rx="11" ry="20" transform="rotate(180 50 50)"/>
+        <ellipse cx="50" cy="21" rx="11" ry="20" transform="rotate(225 50 50)"/>
+        <ellipse cx="50" cy="21" rx="11" ry="20" transform="rotate(270 50 50)"/>
+        <ellipse cx="50" cy="21" rx="11" ry="20" transform="rotate(315 50 50)"/>
+      </g>
+      <circle cx="50" cy="50" r="14" style="fill:var(--butter)"/>
+      <circle cx="46" cy="46" r="4" fill="#fff" opacity=".55"/>
+    </symbol>
+    <symbol id="tulip-bloom" viewBox="0 0 60 64">
+      <path d="M8 6 L22 24 L30 2 L38 24 L52 6 C58 36 48 62 30 62 C12 62 2 36 8 6Z" fill="currentColor"/>
+      <path d="M30 2 L38 24 C42 40 36 56 30 62 C24 56 18 40 22 24Z" fill="#fff" opacity=".28"/>
+    </symbol>
+    <symbol id="tulip" viewBox="0 0 60 100">
+      <path d="M30 62 V100" stroke="var(--mint)" stroke-width="5" stroke-linecap="round" fill="none"/>
+      <path d="M30 92 C10 87 6 72 8 64 C22 68 30 78 30 92Z" style="fill:var(--mint)"/>
+      <use href="#tulip-bloom" x="0" y="0" width="60" height="64"/>
+    </symbol>
+    <symbol id="sparkle" viewBox="0 0 100 100">
+      <path d="M50 0 C54 36 64 46 100 50 C64 54 54 64 50 100 C46 64 36 54 0 50 C36 46 46 36 50 0Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="heart" viewBox="0 0 100 100">
+      <path d="M50 88 C10 58 6 30 26 18 C38 11 48 18 50 28 C52 18 62 11 74 18 C94 30 90 58 50 88Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="plane" viewBox="0 0 100 100">
+      <path d="M4 46 L96 6 L66 94 L48 62Z" fill="currentColor"/>
+      <path d="M96 6 L48 62 L44 86 L36 56Z" fill="#000" opacity=".14"/>
+    </symbol>
+    <symbol id="chev" viewBox="0 0 24 24">
+      <path d="M5 8 L12 16 L19 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="petals" aria-hidden="true"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<main>
+  <!-- ========== Bánh kem ========== -->
+  <section class="hero" aria-labelledby="hello">
+    <svg class="doodle d1" aria-hidden="true"><use href="#daisy" width="100%" height="100%" style="color:var(--lav)"/></svg>
+    <svg class="doodle d2" aria-hidden="true" viewBox="0 0 100 100"><use href="#sparkle" width="100" height="100"/></svg>
+    <svg class="doodle d3" aria-hidden="true" viewBox="0 0 100 100"><use href="#plane" width="100" height="100"/></svg>
+    <svg class="doodle d4" aria-hidden="true" viewBox="0 0 100 100"><use href="#heart" width="100" height="100"/></svg>
+    <svg class="doodle d5" aria-hidden="true" viewBox="0 0 100 100"><use href="#sparkle" width="100" height="100"/></svg>
+
+    <span class="eyebrow">28 / 11 · ngày của Trâm</span>
+    <h1 id="hello">Chúc mừng sinh nhật
+      <span class="name">Trâm</span>
+    </h1>
+    <svg class="scribble" viewBox="0 0 240 14" aria-hidden="true" preserveAspectRatio="none">
+      <path d="M4 8 C 30 0, 50 14, 80 7 S 130 1, 160 8 S 210 13, 236 5" fill="none" stroke="var(--butter)" stroke-width="5" stroke-linecap="round"/>
+    </svg>
+    <p class="lead">Hà gửi Trâm một chiếc bánh nhỏ. Thổi nến rồi ước một điều nhé.</p>
+
+    <svg class="cake" viewBox="0 0 320 310" role="group" aria-label="Chiếc bánh kem có ba ngọn nến">
+      <!-- đĩa -->
+      <ellipse cx="160" cy="286" rx="142" ry="20" style="fill:var(--line)" opacity=".55"/>
+      <ellipse cx="160" cy="282" rx="140" ry="20" style="fill:var(--card);stroke:var(--line)" stroke-width="3"/>
+      <!-- tầng trên -->
+      <rect x="85" y="118" width="150" height="74" rx="20" style="fill:var(--cake3)"/>
+      <!-- tầng dưới -->
+      <rect x="45" y="186" width="230" height="94" rx="24" style="fill:var(--cake1)"/>
+      <rect x="45" y="184" width="230" height="26" rx="13" style="fill:var(--cake2)"/>
+      <rect x="62" y="200" width="18" height="30" rx="9" style="fill:var(--cake2)"/>
+      <rect x="118" y="200" width="18" height="40" rx="9" style="fill:var(--cake2)"/>
+      <rect x="182" y="200" width="18" height="26" rx="9" style="fill:var(--cake2)"/>
+      <rect x="238" y="200" width="18" height="36" rx="9" style="fill:var(--cake2)"/>
+      <!-- hoa nhỏ trên bánh -->
+      <use href="#daisy" x="62" y="244" width="26" height="26" style="color:#fff"/>
+      <use href="#daisy" x="114" y="250" width="22" height="22" style="color:var(--butter)"/>
+      <use href="#daisy" x="170" y="244" width="26" height="26" style="color:#fff"/>
+      <use href="#daisy" x="222" y="250" width="22" height="22" style="color:var(--butter)"/>
+      <circle cx="98" cy="262" r="4" style="fill:var(--mint)"/>
+      <circle cx="152" cy="266" r="4" style="fill:var(--lav)"/>
+      <circle cx="206" cy="264" r="4" style="fill:var(--mint)"/>
+      <circle cx="258" cy="262" r="4" style="fill:var(--lav)"/>
+      <!-- kem tầng trên -->
+      <rect x="85" y="116" width="150" height="24" rx="12" style="fill:var(--cake2)"/>
+      <rect x="98" y="132" width="16" height="30" rx="8" style="fill:var(--cake2)"/>
+      <rect x="146" y="132" width="16" height="22" rx="8" style="fill:var(--cake2)"/>
+      <rect x="198" y="132" width="16" height="34" rx="8" style="fill:var(--cake2)"/>
+      <use href="#heart" x="112" y="160" width="18" height="18" style="color:var(--pink)"/>
+      <use href="#heart" x="171" y="160" width="18" height="18" style="color:var(--pink)"/>
+      <!-- nến -->
+      <g class="candle" role="button" tabindex="0">
+        <rect class="ring" x="104" y="34" width="40" height="92" rx="12"/>
+        <rect x="104" y="34" width="40" height="92" fill="transparent"/>
+        <rect x="118" y="78" width="12" height="42" rx="5" style="fill:var(--pink)"/>
+        <path d="M118 90 L130 86 M118 102 L130 98" stroke="#fff" stroke-width="3" opacity=".6"/>
+        <path d="M124 78 V70" style="stroke:var(--ink)" stroke-width="2" stroke-linecap="round"/>
+        <path class="smoke" d="M0 0 C -7 -8 7 -14 0 -24 C -5 -30 4 -34 0 -40" transform="translate(124 64)"/>
+        <g transform="translate(124 70)"><g class="flame">
+          <circle cy="-12" r="18" style="fill:var(--butter)" opacity=".35"/>
+          <path d="M0 -26 C 9 -14 11 -4 0 6 C -11 -4 -9 -14 0 -26Z" style="fill:var(--flame)"/>
+          <path d="M0 -14 C 4 -8 5 -3 0 3 C -5 -3 -4 -8 0 -14Z" fill="#fff3b0"/>
+        </g></g>
+      </g>
+      <g class="candle" role="button" tabindex="0">
+        <rect class="ring" x="140" y="34" width="40" height="92" rx="12"/>
+        <rect x="140" y="34" width="40" height="92" fill="transparent"/>
+        <rect x="154" y="78" width="12" height="42" rx="5" style="fill:var(--mint)"/>
+        <path d="M154 90 L166 86 M154 102 L166 98" stroke="#fff" stroke-width="3" opacity=".6"/>
+        <path d="M160 78 V70" style="stroke:var(--ink)" stroke-width="2" stroke-linecap="round"/>
+        <path class="smoke" d="M0 0 C -7 -8 7 -14 0 -24 C -5 -30 4 -34 0 -40" transform="translate(160 64)"/>
+        <g transform="translate(160 70)"><g class="flame">
+          <circle cy="-12" r="18" style="fill:var(--butter)" opacity=".35"/>
+          <path d="M0 -26 C 9 -14 11 -4 0 6 C -11 -4 -9 -14 0 -26Z" style="fill:var(--flame)"/>
+          <path d="M0 -14 C 4 -8 5 -3 0 3 C -5 -3 -4 -8 0 -14Z" fill="#fff3b0"/>
+        </g></g>
+      </g>
+      <g class="candle" role="button" tabindex="0">
+        <rect class="ring" x="176" y="34" width="40" height="92" rx="12"/>
+        <rect x="176" y="34" width="40" height="92" fill="transparent"/>
+        <rect x="190" y="78" width="12" height="42" rx="5" style="fill:var(--butter)"/>
+        <path d="M190 90 L202 86 M190 102 L202 98" stroke="#fff" stroke-width="3" opacity=".6"/>
+        <path d="M196 78 V70" style="stroke:var(--ink)" stroke-width="2" stroke-linecap="round"/>
+        <path class="smoke" d="M0 0 C -7 -8 7 -14 0 -24 C -5 -30 4 -34 0 -40" transform="translate(196 64)"/>
+        <g transform="translate(196 70)"><g class="flame">
+          <circle cy="-12" r="18" style="fill:var(--butter)" opacity=".35"/>
+          <path d="M0 -26 C 9 -14 11 -4 0 6 C -11 -4 -9 -14 0 -26Z" style="fill:var(--flame)"/>
+          <path d="M0 -14 C 4 -8 5 -3 0 3 C -5 -3 -4 -8 0 -14Z" fill="#fff3b0"/>
+        </g></g>
+      </g>
+      <!-- lấp lánh -->
+      <use class="sparkle" href="#sparkle" x="40" y="70" width="22" height="22" style="color:var(--butter)"/>
+      <use class="sparkle" href="#sparkle" x="262" y="96" width="18" height="18" style="color:var(--lav);animation-delay:-.8s"/>
+      <use class="sparkle" href="#sparkle" x="256" y="40" width="14" height="14" style="color:var(--pink);animation-delay:-1.6s"/>
+    </svg>
+
+    <p class="cake-msg" id="cake-msg" aria-live="polite">Chạm vào từng ngọn nến, hoặc bấm nút để thổi một lượt.</p>
+    <button class="btn" id="blow" type="button">Thổi nến</button>
+
+    <p class="cue">kéo xuống nhé
+      <svg aria-hidden="true"><use href="#chev" width="22" height="22"/></svg>
+    </p>
+  </section>
+
+  <!-- ========== Đếm ngày ========== -->
+  <section class="sec" aria-labelledby="days-title">
+    <div class="sec-head">
+      <h2 class="sec-title" id="days-title">Chúng mình đã bên nhau</h2>
+      <p class="sec-sub">từ Hà gửi Trâm</p>
+    </div>
+    <div class="counter" id="counter">
+      <p class="dates">05/09/2022 → 28/11/2026</p>
+      <div class="big">
+        <span class="num" id="days">1.545</span>
+        <span class="unit">ngày</span>
+      </div>
+      <div class="pills">
+        <span class="pill">4 năm 2 tháng 23 ngày</span>
+        <span class="pill"><span id="weeks">220</span> tuần</span>
+        <span class="pill"><span id="hours">37.080</span> giờ</span>
+      </div>
+      <div class="bar-wrap">
+        <svg class="marker" aria-hidden="true" viewBox="0 0 100 100"><use href="#heart" width="100" height="100"/></svg>
+        <div class="bar" role="img" aria-label="Thanh quá trình: ba năm cấp 3 rồi tới những ngày vẫn là bạn, từ tháng 9 năm 2022 đến 28 tháng 11 năm 2026">
+          <div class="bar-fill"><div class="seg-a"></div><div class="seg-b"></div></div>
+        </div>
+        <div class="bar-ends"><span>Tháng 9/2022</span><span>28/11/2026</span></div>
+        <div class="legend">
+          <span><i class="la"></i>Ba năm cấp 3 · 1.026 ngày</span>
+          <span><i class="lb"></i>Vẫn là bạn · 519 ngày</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== Thư ========== -->
+  <section class="sec" aria-labelledby="mail-title">
+    <div class="sec-head">
+      <h2 class="sec-title" id="mail-title">Một lá thư nhỏ</h2>
+      <p class="sec-sub">dành riêng cho Trâm</p>
+    </div>
+    <div class="mail">
+      <button class="envelope" id="env" type="button" aria-expanded="false" aria-controls="letter-wrap" aria-label="Phong bì thư, chạm để mở">
+        <span class="env-back"></span>
+        <span class="env-paper">Gửi Trâm</span>
+        <span class="env-front"></span>
+        <span class="env-flap"></span>
+        <svg class="env-seal" aria-hidden="true" viewBox="0 0 100 100"><use href="#heart" width="100" height="100" style="color:var(--butter)"/></svg>
+      </button>
+      <p class="env-hint" id="env-hint">Chạm vào phong bì để mở thư</p>
+
+      <div class="letter-wrap" id="letter-wrap">
+        <div class="letter-clip">
+          <article class="letter">
+            <div class="letter-body">
+              <p class="to">Gửi Trâm,</p>
+              <p>Chúng mình đã cùng nhau đi qua ba năm cấp 3. Giờ nhìn lại, quãng thời gian ấy có lẽ chẳng quá dài, nhưng vẫn đủ để làm mình lưu luyến. Hà cảm thấy thật may mắn và hạnh phúc vì con người trong quá khứ ấy đã có cơ duyên được gặp gỡ Trâm, và thật là kỳ diệu khi đến giờ chúng mình vẫn là bạn.</p>
+              <p>Chúc Trâm tuổi mới chân cứng đá mềm, vạn sự tùy tâm, sở cầu như nguyện. Mong rằng con đường phía trước, dẫu thuận lợi hay thử thách, Trâm vẫn luôn giữ được lòng kiên định, và đủ nghị lực để vượt qua. Nguyện cho những dự định còn ấp ủ sớm ngày thành hiện thực, tâm thế an nhiên, bình an thường tại.</p>
+            </div>
+            <div class="sign">Hà <svg aria-hidden="true" viewBox="0 0 100 100"><use href="#heart" width="100" height="100"/></svg></div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== Cuối trang ========== -->
+  <footer class="finale">
+    <svg class="bouquet" viewBox="0 0 300 320" role="img" aria-label="Bó hoa tulip và hoa cúc">
+      <g fill="none" stroke-linecap="round" stroke-width="6" style="stroke:var(--mint)">
+        <path d="M150 270 C 150 200 150 140 150 92"/>
+        <path d="M150 270 C 140 210 110 160 84 118"/>
+        <path d="M150 270 C 160 210 190 160 216 118"/>
+        <path d="M150 270 C 130 230 90 200 56 176"/>
+        <path d="M150 270 C 170 230 210 200 244 176"/>
+      </g>
+      <g style="fill:var(--mint)">
+        <path d="M0 0 C 14 -10 34 -10 46 0 C 34 10 14 10 0 0Z" transform="translate(148 175) rotate(-28)"/>
+        <path d="M0 0 C 14 -10 34 -10 46 0 C 34 10 14 10 0 0Z" transform="translate(152 155) rotate(-152)"/>
+        <path d="M0 0 C 14 -10 34 -10 46 0 C 34 10 14 10 0 0Z" transform="translate(112 190) rotate(-160)"/>
+        <path d="M0 0 C 14 -10 34 -10 46 0 C 34 10 14 10 0 0Z" transform="translate(190 190) rotate(-20)"/>
+      </g>
+      <use href="#daisy" x="25" y="118" width="62" height="62" style="color:var(--lav)"/>
+      <use href="#daisy" x="217" y="118" width="62" height="62" style="color:var(--sky)"/>
+      <use href="#tulip-bloom" x="58" y="64" width="52" height="55" style="color:var(--pink)"/>
+      <use href="#tulip-bloom" x="190" y="64" width="52" height="55" style="color:var(--butter)"/>
+      <use href="#daisy" x="106" y="12" width="88" height="88" style="color:var(--cake2)"/>
+      <!-- giấy gói -->
+      <path d="M76 204 L224 204 L168 312 L132 312Z" style="fill:var(--pink-soft);stroke:var(--pink)" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M150 204 L168 312 L132 312Z" style="fill:var(--card)" opacity=".5"/>
+      <circle cx="112" cy="250" r="4" style="fill:var(--pink)"/>
+      <circle cx="190" cy="254" r="4" style="fill:var(--pink)"/>
+      <circle cx="150" cy="288" r="4" style="fill:var(--pink)"/>
+      <!-- nơ -->
+      <path d="M150 234 C 116 206 94 236 122 250 C 136 256 146 246 150 234Z" style="fill:var(--lav)"/>
+      <path d="M150 234 C 184 206 206 236 178 250 C 164 256 154 246 150 234Z" style="fill:var(--lav)"/>
+      <path d="M146 242 L132 276 M154 242 L168 276" style="stroke:var(--lav)" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="150" cy="238" r="9" style="fill:var(--pink)"/>
+    </svg>
+
+    <p class="wish">Chúc Trâm sinh nhật hạnh phúc!</p>
+    <p class="from">Từ Hà, người ngoài hành tinh xinh đẹp nhất thế gian</p>
+
+    <svg class="alien" viewBox="0 0 120 130" role="img" aria-label="Người ngoài hành tinh đang vẫy tay">
+      <path d="M44 24 Q38 8 30 6" fill="none" style="stroke:var(--mint-2)" stroke-width="4" stroke-linecap="round"/>
+      <path d="M76 24 Q82 8 90 6" fill="none" style="stroke:var(--mint-2)" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="30" cy="6" r="6" style="fill:var(--pink)"/>
+      <circle cx="90" cy="6" r="6" style="fill:var(--pink)"/>
+      <path d="M40 104 Q60 92 80 104 L84 128 L36 128Z" style="fill:var(--mint-2)"/>
+      <ellipse cx="60" cy="56" rx="40" ry="40" style="fill:var(--mint)"/>
+      <ellipse cx="44" cy="58" rx="9" ry="13" transform="rotate(-12 44 58)" fill="#2b1838"/>
+      <ellipse cx="76" cy="58" rx="9" ry="13" transform="rotate(12 76 58)" fill="#2b1838"/>
+      <circle cx="41" cy="52" r="3.5" fill="#fff"/>
+      <circle cx="73" cy="52" r="3.5" fill="#fff"/>
+      <ellipse cx="33" cy="76" rx="7" ry="4" style="fill:var(--pink)" opacity=".6"/>
+      <ellipse cx="87" cy="76" rx="7" ry="4" style="fill:var(--pink)" opacity=".6"/>
+      <path d="M52 77 Q60 85 68 77" fill="none" stroke="#2b1838" stroke-width="3" stroke-linecap="round"/>
+      <g class="wave">
+        <path d="M82 108 Q102 102 106 84" fill="none" style="stroke:var(--mint-2)" stroke-width="8" stroke-linecap="round"/>
+        <circle cx="106" cy="80" r="8" style="fill:var(--mint-2)"/>
+      </g>
+    </svg>
+  </footer>
+</main>
+
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function $(s){return document.querySelector(s)}
+  function $$(s){return Array.prototype.slice.call(document.querySelectorAll(s))}
+
+  /* cánh hoa rơi */
+  if(!reduce){
+    var box=$('.petals');
+    for(var i=0;i<14;i++){
+      var p=document.createElement('i');
+      p.className='petal';
+      p.style.setProperty('--x',(Math.random()*100)+'%');
+      p.style.setProperty('--s',(8+Math.random()*10)+'px');
+      p.style.setProperty('--d',(14+Math.random()*14)+'s');
+      p.style.setProperty('--dl',(-Math.random()*20)+'s');
+      p.style.setProperty('--dx',((Math.random()*160)-80)+'px');
+      box.appendChild(p);
+    }
+  }
+
+  /* ---- bánh kem ---- */
+  var candles=$$('.candle'), msg=$('#cake-msg'), btn=$('#blow');
+  function lit(){return candles.filter(function(c){return !c.classList.contains('out')}).length}
+  function sync(){
+    var n=lit();
+    if(n===0){
+      msg.textContent='Phù! Nến tắt hết rồi. Điều ước của Trâm đã bay lên trời.';
+      btn.textContent='Thắp lại nến';
+    }else{
+      msg.textContent=n===candles.length?'Chạm vào từng ngọn nến, hoặc bấm nút để thổi một lượt.':'Còn '+n+' ngọn nến đang cháy, thổi tiếp nào.';
+      btn.textContent='Thổi nến';
+    }
+  }
+  function blow(c){
+    if(c.classList.contains('out'))return;
+    c.classList.add('out');
+    c.setAttribute('aria-label','Nến đã tắt');
+    sync();
+    if(lit()===0)setTimeout(confetti,250);
+  }
+  candles.forEach(function(c,i){
+    c.setAttribute('aria-label','Nến '+(i+1)+', chạm để thổi');
+    c.addEventListener('click',function(){blow(c)});
+    c.addEventListener('keydown',function(e){
+      if(e.key==='Enter'||e.key===' '){e.preventDefault();blow(c)}
+    });
+  });
+  btn.addEventListener('click',function(){
+    if(lit()===0){
+      candles.forEach(function(c,i){
+        c.classList.remove('out');
+        c.setAttribute('aria-label','Nến '+(i+1)+', chạm để thổi');
+      });
+      sync();
+      return;
+    }
+    candles.filter(function(c){return !c.classList.contains('out')}).forEach(function(c,i){
+      setTimeout(function(){blow(c)},i*180);
+    });
+  });
+
+  function confetti(){
+    var cv=$('#confetti'),ctx=cv.getContext('2d');
+    var dpr=Math.min(window.devicePixelRatio||1,2),w=innerWidth,h=innerHeight;
+    cv.width=w*dpr;cv.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+    var cs=getComputedStyle(document.documentElement);
+    var cols=['--pink','--mint','--butter','--lav','--sky'].map(function(k){return cs.getPropertyValue(k).trim()||'#ff6f9f'});
+    var r=$('.cake').getBoundingClientRect();
+    var ox=r.left+r.width/2, oy=Math.min(Math.max(r.top+r.height*.35,80),h-80);
+    var n=reduce?24:110, ps=[], i;
+    for(i=0;i<n;i++){
+      var a=-Math.PI/2+(Math.random()-.5)*Math.PI*1.1, v=6+Math.random()*9;
+      ps.push({x:ox,y:oy,vx:Math.cos(a)*v,vy:Math.sin(a)*v,g:.22+Math.random()*.1,s:5+Math.random()*7,
+        rot:Math.random()*6,vr:(Math.random()-.5)*.3,c:cols[i%cols.length],t:i%4,life:0,max:140+Math.random()*80});
+    }
+    function frame(){
+      ctx.clearRect(0,0,w,h);
+      var alive=0;
+      ps.forEach(function(p){
+        p.life++;
+        if(p.life>p.max)return;
+        alive++;
+        p.vx*=.99;p.vy+=p.g;p.x+=p.vx;p.y+=p.vy;p.rot+=p.vr;
+        ctx.save();
+        ctx.globalAlpha=Math.min(1,(p.max-p.life)/30);
+        ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.fillStyle=p.c;
+        var s=p.s;ctx.beginPath();
+        if(p.t===0){ctx.arc(0,0,s*.45,0,6.283)}
+        else if(p.t===1){ctx.rect(-s*.5,-s*.3,s,s*.6)}
+        else if(p.t===2){
+          ctx.moveTo(0,s*.6);
+          ctx.bezierCurveTo(-s*1.1,-s*.1,-s*.5,-s*.9,0,-s*.3);
+          ctx.bezierCurveTo(s*.5,-s*.9,s*1.1,-s*.1,0,s*.6);
+        }else{ctx.ellipse(0,0,s*.45,s*.8,0,0,6.283)}
+        ctx.fill();ctx.restore();
+      });
+      if(alive)requestAnimationFrame(frame);else ctx.clearRect(0,0,w,h);
+    }
+    frame();
+  }
+
+  /* ---- đếm ngày ---- */
+  var nf=new Intl.NumberFormat('vi-VN');
+  var start=Date.UTC(2022,8,5), end=Date.UTC(2026,10,28);
+  var total=Math.round((end-start)/864e5);
+  var split=Math.round((Date.UTC(2025,8,5)-start)/864e5);
+  var numEl=$('#days');
+  numEl.textContent=nf.format(total);
+  $('#weeks').textContent=nf.format(Math.floor(total/7));
+  $('#hours').textContent=nf.format(total*24);
+  document.documentElement.style.setProperty('--split',(split/total*100).toFixed(1)+'%');
+
+  var card=$('#counter'), fill=$('.bar-fill');
+  function countUp(){
+    var t0=null,dur=1500;
+    function step(ts){
+      if(t0===null)t0=ts;
+      var k=Math.min(1,(ts-t0)/dur), e=1-Math.pow(1-k,3);
+      numEl.textContent=nf.format(Math.round(total*e));
+      if(k<1)requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  var below=card.getBoundingClientRect().top>innerHeight*.8;
+  if(below&&'IntersectionObserver' in window&&!reduce){
+    fill.classList.add('pre');
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting){
+          io.disconnect();
+          numEl.textContent='0';
+          fill.classList.remove('pre');
+          countUp();
+        }
+      });
+    },{threshold:.4});
+    io.observe(card);
+  }
+
+  /* ---- thư ---- */
+  var env=$('#env'), lw=$('#letter-wrap'), hint=$('#env-hint'), timer;
+  env.addEventListener('click',function(){
+    var open=!env.classList.contains('open');
+    clearTimeout(timer);
+    env.classList.toggle('open',open);
+    env.setAttribute('aria-expanded',open?'true':'false');
+    if(open){
+      hint.textContent='Chạm lần nữa để gấp thư lại';
+      timer=setTimeout(function(){
+        lw.classList.add('open');
+        var r=lw.getBoundingClientRect();
+        if(r.top>innerHeight*.45){
+          window.scrollBy({top:r.top-innerHeight*.3,behavior:reduce?'auto':'smooth'});
+        }
+      },reduce?0:650);
+    }else{
+      lw.classList.remove('open');
+      hint.textContent='Chạm vào phong bì để mở thư';
+    }
+  });
+})();
+</script>
+
+</body></html>
